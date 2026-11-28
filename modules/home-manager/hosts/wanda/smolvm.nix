@@ -122,8 +122,17 @@ in
       "sh -euxc 'useradd -m -s /bin/bash -G sudo michael && echo \"michael ALL=(ALL) NOPASSWD:ALL\" > /etc/sudoers.d/michael && chmod 0440 /etc/sudoers.d/michael'",
     ]
 
+    # Every boot: trust smolvm's credential CA system-wide. smolvm only points
+    # SSL_CERT_FILE etc. at it for processes it starts; SSH sessions (shells,
+    # agents, `mise bootstrap remote`) use the system store, so git/curl/gh to
+    # github.com would reject the intercepting certificate. Node additionally
+    # needs NODE_EXTRA_CA_CERTS (set by the mise devbox module).
     # The guest kernel lacks CONNMARK, so Tailscale's netfilter rules are off.
     cmd = ["sh", "-c", """
+    if [ -r /run/smol/credentials/ca.pem ]; then
+      cp /run/smol/credentials/ca.pem /usr/local/share/ca-certificates/smolvm-credentials.crt
+      update-ca-certificates >/dev/null 2>&1 || echo "update-ca-certificates failed" >&2
+    fi
     mkdir -p /var/lib/tailscale /run/tailscale
     tailscaled --state=/var/lib/tailscale/tailscaled.state --socket=/run/tailscale/tailscaled.sock &
     for _ in $(seq 50); do [ -S /run/tailscale/tailscaled.sock ] && break; sleep 0.2; done
