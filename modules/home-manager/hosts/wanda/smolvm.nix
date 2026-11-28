@@ -17,6 +17,7 @@ let
   smolvm = inputs.smolvm.packages.${pkgs.stdenv.hostPlatform.system}.default;
   smolfile = "${config.xdg.configHome}/smolvm/dev.smolfile";
   authKeyFile = "${config.xdg.configHome}/smolvm/ts-authkey";
+  wantsDir = "${config.xdg.configHome}/systemd/user/default.target.wants";
 
   # Tailscale claims 100.64.0.0/10, which contains smolvm's default guest link
   # (100.96.0.0/30); without moving it the guest loses its gateway and DNS.
@@ -42,14 +43,21 @@ let
           fi
           smolvm machine create --smolfile "${smolfile}" --name "$name" \
             --guest-subnet ${guestSubnet} --env "TS_HOSTNAME=$name"
+          # A relative wants link follows the home-manager template across
+          # generations; `systemctl enable`/`add-wants` would pin a store path.
+          mkdir -p "${wantsDir}"
+          ln -sfn ../smolvm-machine@.service "${wantsDir}/$unit"
+          systemctl --user daemon-reload
           # The first start runs init (apt, Tailscale, user), then joins the tailnet.
-          systemctl --user enable --now "$unit"
+          systemctl --user start "$unit"
           echo "Started $name. Connect with: ssh michael@$name"
           ;;
         rm)
           # Logging out expires the node's key; the console still lists it until removed.
           smolvm machine exec --name "$name" -- tailscale logout || true
-          systemctl --user disable --now "$unit" || true
+          systemctl --user stop "$unit" || true
+          rm -f "${wantsDir}/$unit"
+          systemctl --user daemon-reload
           smolvm machine delete --name "$name" --force
           echo "Deleted $name. Remove it from the tailnet: https://login.tailscale.com/admin/machines"
           ;;
@@ -95,6 +103,8 @@ in
   '';
 
   # Enabled per machine by `smolvm-dev create`; linger starts them at boot.
+  # No [Install]: home-manager would link the bare template into
+  # default.target.wants and its activation fails trying to start it.
   systemd.user.services."smolvm-machine@" = {
     Unit = {
       Description = "smolvm machine %i";
@@ -108,6 +118,5 @@ in
       ExecStop = "${smolvm}/bin/smolvm machine stop --name %i";
       TimeoutStartSec = "10min";
     };
-    Install.WantedBy = [ "default.target" ];
   };
 }
