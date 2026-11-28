@@ -4,9 +4,16 @@
 #   smolvm-dev rm dev1       # log out of Tailscale, stop auto-start, delete the machine
 #                            # (then remove the expired node in the Tailscale console)
 #
-# The Tailscale auth key (reusable, tag:dev) lives outside Nix in
-# ~/.config/smolvm/ts-authkey (mode 600); smolvm re-reads it at each launch and
-# stores only the path. Machines and their disks are imperative smolvm state.
+# Secrets never enter a box. They live outside Nix in ~/.config/smolvm/secrets/
+# (dir 700, files 600) and smolvm re-reads them per launch or per request:
+#   ts-oauth-id, ts-oauth-secret  Tailscale OAuth client (auth_keys, tag:dev); each
+#                                 create mints a single-use key, spent at first login
+#   github-basic, github-bearer   fine-grained PAT as "Basic base64(x-access-token:PAT)"
+#                                 and "Bearer PAT"; smolvm sets the Authorization
+#                                 header on HTTPS requests to github.com and
+#                                 api.github.com, so the guest only sees placeholders
+# Rotate the GitHub token by rewriting both files; no restart needed.
+# Machines and their disks are imperative smolvm state.
 {
   config,
   inputs,
@@ -16,7 +23,9 @@
 let
   smolvm = inputs.smolvm.packages.${pkgs.stdenv.hostPlatform.system}.default;
   smolfile = "${config.xdg.configHome}/smolvm/dev.smolfile";
-  authKeyFile = "${config.xdg.configHome}/smolvm/ts-authkey";
+  secretsDir = "${config.xdg.configHome}/smolvm/secrets";
+  # Per-machine state: the minted (then spent) Tailscale key smolvm re-reads per launch.
+  machinesDir = "${config.xdg.configHome}/smolvm/machines";
   wantsDir = "${config.xdg.configHome}/systemd/user/default.target.wants";
 
   # Tailscale claims 100.64.0.0/10, which contains smolvm's default guest link
@@ -25,7 +34,11 @@ let
 
   smolvmDev = pkgs.writeShellApplication {
     name = "smolvm-dev";
-    runtimeInputs = [ smolvm ];
+    runtimeInputs = [
+      smolvm
+      pkgs.curl
+      pkgs.jq
+    ];
     text = ''
       usage() {
         echo "usage: smolvm-dev create|rm NAME" >&2
@@ -34,15 +47,34 @@ let
       [ $# -eq 2 ] || usage
       name=$2
       unit="smolvm-machine@$name.service"
+      machine_dir="${machinesDir}/$name"
 
       case $1 in
         create)
-          if [ ! -r "${authKeyFile}" ]; then
-            echo "missing Tailscale auth key: ${authKeyFile}" >&2
-            exit 1
-          fi
+          for f in ts-oauth-id ts-oauth-secret github-basic github-bearer; do
+            if [ ! -r "${secretsDir}/$f" ]; then
+              echo "missing secret: ${secretsDir}/$f" >&2
+              exit 1
+            fi
+          done
+          # Mint a single-use, preauthorized tag:dev key; the box spends it at its
+          # first login, so a copy read inside the box later is useless. Secrets go
+          # through files and stdin, never command-line arguments.
+          access=$(curl -fsS https://api.tailscale.com/api/v2/oauth/token \
+            --data-urlencode "client_id@${secretsDir}/ts-oauth-id" \
+            --data-urlencode "client_secret@${secretsDir}/ts-oauth-secret" | jq -er .access_token)
+          umask 077
+          mkdir -p "$machine_dir"
+          request=$(jq -cn --arg d "smolvm $name" '{
+            capabilities: {devices: {create: {reusable: false, ephemeral: false, preauthorized: true, tags: ["tag:dev"]}}},
+            expirySeconds: 3600, description: $d}')
+          printf 'Authorization: Bearer %s\n' "$access" |
+            curl -fsS -H @- -H 'Content-Type: application/json' -d "$request" \
+              https://api.tailscale.com/api/v2/tailnet/-/keys |
+            jq -jer .key > "$machine_dir/ts-authkey"
           smolvm machine create --smolfile "${smolfile}" --name "$name" \
-            --guest-subnet ${guestSubnet} --env "TS_HOSTNAME=$name"
+            --guest-subnet ${guestSubnet} --env "TS_HOSTNAME=$name" \
+            --secret-file "TS_AUTHKEY=$machine_dir/ts-authkey"
           # A relative wants link follows the home-manager template across
           # generations; `systemctl enable`/`add-wants` would pin a store path.
           mkdir -p "${wantsDir}"
@@ -59,6 +91,7 @@ let
           rm -f "${wantsDir}/$unit"
           systemctl --user daemon-reload
           smolvm machine delete --name "$name" --force
+          rm -rf "$machine_dir"
           echo "Deleted $name. Remove it from the tailnet: https://login.tailscale.com/admin/machines"
           ;;
         *) usage ;;
@@ -98,8 +131,30 @@ in
     wait
     """]
 
+    # Boxes keep full LAN and tailnet access, but not Wanda's own loopback
+    # services (reachable through the guest gateway by default).
+    [network]
+    deny_cidrs = ["127.0.0.0/8"]
+
+    # GitHub: smolvm sets the whole Authorization header on HTTPS requests to
+    # these hosts. A [secrets] entry named like a binding's variable feeds the
+    # substitution instead of reaching the guest, which only sees a placeholder.
+    # (TS_AUTHKEY is per machine: `smolvm-dev create` passes --secret-file.)
     [secrets]
-    TS_AUTHKEY = { from_file = "${authKeyFile}" }
+    GITHUB_BASIC = { from_file = "${secretsDir}/github-basic" }
+    GITHUB_BEARER = { from_file = "${secretsDir}/github-bearer" }
+
+    [[network.credentials]]
+    name = "github-git"
+    environment_variable = "GITHUB_BASIC"
+    allowed_hosts = ["github.com"]
+    set_header = "authorization"
+
+    [[network.credentials]]
+    name = "github-api"
+    environment_variable = "GITHUB_BEARER"
+    allowed_hosts = ["api.github.com"]
+    set_header = "authorization"
   '';
 
   # Enabled per machine by `smolvm-dev create`; linger starts them at boot.
