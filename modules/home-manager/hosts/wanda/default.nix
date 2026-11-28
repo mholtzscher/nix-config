@@ -6,6 +6,7 @@ in
   imports = [
     ./containers.nix
     ./komodo.nix
+    ./smolvm.nix
   ];
 
   # Wanda-specific CLI tooling and dotfiles
