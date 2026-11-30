@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  options,
+  ...
+}:
 {
   # NixOS Desktop Environment Configuration
   # This module provides a complete desktop environment setup including:
@@ -20,7 +25,7 @@
 
   users.users.michael.extraGroups = [ "cdrom" ];
 
-  # Keep the personal Rex server available at boot and after logout.
+  # Keep the user manager and its services running at boot and after logout.
   users.users.michael.linger = true;
   programs.ssh.extraConfig = ''
     Include ${
@@ -30,6 +35,33 @@
 
   # Run unpatched dynamically linked binaries built for conventional Linux systems.
   programs.nix-ld.enable = true;
+  # Keep nix-ld's base set and add the Electron runtime terminal-browser (installed by Mise) links.
+  programs.nix-ld.libraries =
+    options.programs.nix-ld.libraries.default
+    ++ (with pkgs; [
+      alsa-lib
+      at-spi2-atk
+      at-spi2-core
+      atk
+      cairo
+      cups
+      dbus
+      expat
+      glib
+      gtk3
+      libgbm
+      libx11
+      libxcb
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxkbcommon
+      libxrandr
+      nspr
+      nss
+      pango
+    ]);
 
   # services.ollama = {
   #   enable = true;

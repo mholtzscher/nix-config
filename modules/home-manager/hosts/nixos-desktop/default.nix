@@ -122,16 +122,11 @@ in
   ];
 
   # The system SSH configuration supplies the guard without owning ~/.ssh/config.
-  programs.rex.sshGuard = false;
-  services.rex = {
+  # No server service: clients reach Rex over ssh://, and the first rex
+  # command starts a server on demand.
+  programs.rex = {
     enable = true;
-    # Plain HTTP grants full access; the host firewall restricts it to the LAN.
-    allowAnonymous = true;
-    extraListen = [ "http://0.0.0.0:7777" ];
-    tailscale = {
-      enable = true;
-      hostname = "rex-nixos-desktop";
-    };
+    sshGuard = false;
   };
 
   # NixOS Desktop-specific home-manager configuration
