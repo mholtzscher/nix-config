@@ -92,6 +92,29 @@
         "type": "github"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796080581,
+        "narHash": "sha256-XUTnYI3aBW4L5N5GU4iRXckZ2+3xC8m95YK62sGkaf4=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "ab92b8a0f0a99ff51641c028d9f898bca9824a81",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -271,10 +294,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795643951,
-        "narHash": "sha256-q+hfY4e/AtTHOuH8tom0GDmay7Jta+WrpZnGmQoKKuA=",
+        "lastModified": 1796160584,
+        "narHash": "sha256-FNoeLvuq8uCOg+qIsPBUkjZ4+y1x/r82Z/bnY2PhQco=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/0.1.0-preview.25.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/0.1.0-preview.27.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -285,6 +308,7 @@
       "inputs": {
         "catppuccin": "catppuccin",
         "helium": "helium",
+        "hex": "hex",
         "home-manager": "home-manager",
         "melt": "melt",
         "nixpkgs": "nixpkgs_2",

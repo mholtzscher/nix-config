@@ -117,7 +117,7 @@ let
 in
 {
   imports = [
-    ./voxtype.nix
+    ./hex.nix
     inputs.rex.homeManagerModules.default
   ];
 

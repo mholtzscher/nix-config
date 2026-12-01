@@ -26,6 +26,13 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Hex voice dictation (nixos-desktop). Following nixpkgs keeps Hex on the
+    # system glibc; otherwise it finds no Vulkan adapter on NixOS.
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     # Repackaged smolvm release binaries (microVM dev machines on Wanda).
     smolvm = {
       url = "github:smol-machines/smolvm";
