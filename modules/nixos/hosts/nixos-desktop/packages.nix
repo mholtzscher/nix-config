@@ -29,13 +29,17 @@
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
     nerd-fonts.jetbrains-mono
+    (callPackage ../../../../pkgs/openmono-nerd { })
   ];
 
   # System-wide font configuration
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      monospace = [ "Iosevka Nerd Font Mono" ];
+      monospace = [
+        "OpenMono Nerd"
+        "Iosevka Nerd Font Mono"
+      ];
       sansSerif = [ "Iosevka Nerd Font" ];
       serif = [ "Iosevka Nerd Font" ];
     };
