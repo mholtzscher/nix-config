@@ -271,6 +271,10 @@ in
     pavucontrol # Audio control GUI
     steam-run # Steam runtime for non-Steam applications
     qpwgraph # PipeWire graph visualizer for audio routing
+
+    # Developer tooling
+    zip # Archive creation (forma packaging)
+    openssl # Key generation (forma crx signing)
   ];
 
   # Audio effects processing for microphone and system audio
