@@ -15,8 +15,9 @@ rolled back. Existing native applications are retained until verified.
 
 ## Macs: build before disabling the migration
 
-Use a local terminal, not a Tailscale-dependent SSH session. Open `/bin/bash`
-so the following commands do not depend on Nushell syntax or Mise tools.
+Use a local terminal, not a Tailscale-dependent SSH session. The login shell is
+zsh and Ghostty runs `zsh -l`; open `/bin/bash` instead so the following
+commands do not depend on zsh startup files or Mise tools.
 Do not run `mise dot pull`, `mise bootstrap`, or a flake update during recovery.
 
 ```bash
