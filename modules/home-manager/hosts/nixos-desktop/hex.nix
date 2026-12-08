@@ -18,4 +18,8 @@
       paste_with_shift = true;
     };
   };
+
+  # programs.mangohud.enableSessionWide exports MANGOHUD=1 to every Vulkan app,
+  # which drew the FPS overlay on Hex's dictation popup.
+  systemd.user.services.hex.Service.Environment = [ "DISABLE_MANGOHUD=1" ];
 }
