@@ -107,7 +107,6 @@
 
     # Browsers
     chromium
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     xhost
     xdpyinfo

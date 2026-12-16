@@ -67,7 +67,7 @@ binds {
     Mod+8 { focus-workspace 8; }
     Mod+9 { focus-workspace 9; }
     Mod+Escape { spawn "noctalia" "msg" "session" "lock"; }
-    Mod+B { spawn "helium"; }
+    Mod+B { spawn "google-chrome-stable"; }
     Mod+C { center-column; }
     Mod+Comma { spawn "noctalia" "msg" "settings-toggle"; }
     Mod+Ctrl+0 { move-column-to-workspace 10; }

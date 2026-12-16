@@ -119,12 +119,11 @@ Use host modules and capability flags for new Linux-specific behavior.
 
 ## Flake Inputs
 
-- `nixpkgs`, `nixpkgs-master`: Linux packages.
+- `nixpkgs`: Linux packages.
 - `home-manager`: Linux user environments.
 - `catppuccin`: system and user theming.
 - `melt`: the Linux CLI package.
 - `noctalia`, `noctalia-greeter`: desktop shell and greeter.
-- `helium`: browser packaging.
 
 Historical migration specs and [the restoration reference](docs/nix-restoration.md)
 are retained for history. Their retired Mac paths are not current configuration.
