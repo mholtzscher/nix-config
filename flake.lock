@@ -57,11 +57,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1791914995,
-        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -102,11 +102,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796080581,
-        "narHash": "sha256-XUTnYI3aBW4L5N5GU4iRXckZ2+3xC8m95YK62sGkaf4=",
+        "lastModified": 1797428277,
+        "narHash": "sha256-NJ89ncOFYcW2HPNEq9V8vs/VUB4KxEyYsySdkbVgjrs=",
         "owner": "anomalyco",
         "repo": "hex",
-        "rev": "ab92b8a0f0a99ff51641c028d9f898bca9824a81",
+        "rev": "1f5d25fc44916e5a769a2a5aad0308e532bf74f1",
         "type": "github"
       },
       "original": {
@@ -135,40 +135,6 @@
         "type": "github"
       }
     },
-    "libkrun-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790725010,
-        "narHash": "sha256-1kL0sdQP6ijlB2oncKzZcl74qzmE6obiX5Hr6ezuqbc=",
-        "owner": "smol-machines",
-        "repo": "libkrun",
-        "rev": "3285db7404144ed61faf0848bb424c0f82743f41",
-        "type": "github"
-      },
-      "original": {
-        "owner": "smol-machines",
-        "repo": "libkrun",
-        "rev": "3285db7404144ed61faf0848bb424c0f82743f41",
-        "type": "github"
-      }
-    },
-    "libkrunfw-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790794569,
-        "narHash": "sha256-S2hB4SVRGLmur4oIcr21gZ8k7n/iXKvQ7unOH9fbZoU=",
-        "owner": "smol-machines",
-        "repo": "libkrunfw",
-        "rev": "bfb229911374698399dcedcc92019287870759ab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "smol-machines",
-        "repo": "libkrunfw",
-        "rev": "bfb229911374698399dcedcc92019287870759ab",
-        "type": "github"
-      }
-    },
     "melt": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -177,11 +143,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794261564,
-        "narHash": "sha256-Nt/JYM5O9AptawQWfiv0PMhd/dzHJ/ZRdY8dVPkQr6w=",
+        "lastModified": 1796937062,
+        "narHash": "sha256-EtnvSwdietbjryU+Tw7ouSpseo4XT6XztW2wvE5EeTE=",
         "owner": "mholtzscher",
         "repo": "melt",
-        "rev": "6f1297fc0f2bb60834b53575931e28daf93df47d",
+        "rev": "b680662183f2a1e54932d934ccad32750af54c1b",
         "type": "github"
       },
       "original": {
@@ -321,18 +287,16 @@
     },
     "smolvm": {
       "inputs": {
-        "libkrun-src": "libkrun-src",
-        "libkrunfw-src": "libkrunfw-src",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1795849635,
-        "narHash": "sha256-PcjDP7PzUIeyfbhAYs9WnY1GZ/Wnb06GnlOcwHrYsNQ=",
+        "lastModified": 1797419883,
+        "narHash": "sha256-3yVPn6zcqNMYQbVspi6kuv5gZg0x35cf3OerU3JhfDI=",
         "owner": "smol-machines",
         "repo": "smolvm",
-        "rev": "79e26f10c5565c8940c4d35952a4ea9663c8b7f8",
+        "rev": "1fe0c3e54b6b30a475b93d9cc6ff5137f45fb790",
         "type": "github"
       },
       "original": {
@@ -358,11 +322,11 @@
     },
     "systems_2": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
