@@ -122,11 +122,20 @@ in
   ];
 
   # The system SSH configuration supplies the guard without owning ~/.ssh/config.
-  # No server service: clients reach Rex over ssh://, and the first rex
-  # command starts a server on demand.
   programs.rex = {
     enable = true;
     sshGuard = false;
+  };
+
+  # Run the server as a user service (lingering is on, so it starts at boot)
+  # with its tailnet node enabled. `rex server tailscale on/rename` only last
+  # until the server stops, so the start flags must carry them.
+  services.rex = {
+    enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "rex-nixos-desktop";
+    };
   };
 
   # NixOS Desktop-specific home-manager configuration
