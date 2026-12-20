@@ -52,7 +52,7 @@
     options = [
       "defaults" # Standard mount options
       "nofail" # Don't fail boot if drive is missing
-      "noatime" # Don't update access times (better performance for games)
+      "relatime" # Update access times at most daily; mbx's managed-target GC needs them
     ];
   };
 
