@@ -1,6 +1,6 @@
 { ... }:
 {
-  # Shared NixOS system modules; standalone Home Manager has its own entrypoint.
+  # Shared NixOS system modules.
   imports = [
     ./nix-settings.nix
     ./tailscale.nix

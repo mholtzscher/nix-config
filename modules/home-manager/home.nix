@@ -1,4 +1,4 @@
-# Shared Linux Home Manager configuration (NixOS desktop and Wanda).
+# Shared NixOS Home Manager configuration.
 # Legacy platform arguments remain available for existing Linux modules.
 
 {

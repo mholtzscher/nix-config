@@ -207,28 +207,7 @@
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
-        "rex": "rex",
-        "smolvm": "smolvm"
-      }
-    },
-    "smolvm": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797419883,
-        "narHash": "sha256-3yVPn6zcqNMYQbVspi6kuv5gZg0x35cf3OerU3JhfDI=",
-        "owner": "smol-machines",
-        "repo": "smolvm",
-        "rev": "1fe0c3e54b6b30a475b93d9cc6ff5137f45fb790",
-        "type": "github"
-      },
-      "original": {
-        "owner": "smol-machines",
-        "repo": "smolvm",
-        "type": "github"
+        "rex": "rex"
       }
     },
     "systems": {

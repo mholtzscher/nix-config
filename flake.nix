@@ -1,5 +1,5 @@
 {
-  description = "NixOS and standalone Linux Home Manager configurations";
+  description = "NixOS configurations";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -28,20 +28,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    # Repackaged smolvm release binaries (microVM dev machines on Wanda).
-    smolvm = {
-      url = "github:smol-machines/smolvm";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
     inputs@{
       self,
-      nixpkgs,
-      home-manager,
-      catppuccin,
-      melt,
       ...
     }:
     let
@@ -59,22 +50,6 @@
           graphical = true;
           gaming = true;
         };
-      };
-
-      # Standalone home-manager configurations for non-NixOS Linux hosts
-      homeConfigurations = rec {
-        # Wanda - Ubuntu server with home-manager
-        # Activation: `nh home switch` on Wanda or
-        # `home-manager switch --flake .#wanda` elsewhere.
-        wanda = lib.mkHome {
-          name = "wanda";
-          system = "x86_64-linux";
-          hostPath = ./hosts/ubuntu/wanda;
-          user = "michael";
-        };
-
-        # nh auto-detects standalone configurations as $USER@$HOSTNAME.
-        "michael@wanda" = wanda;
       };
     };
 }
