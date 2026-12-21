@@ -4,10 +4,10 @@
 
 After changes, run `./scripts/agent-validate.sh`. Read the script before running it for platform/host selection and side effects. It formats all Nix files, not just changed files.
 
-The flake is Linux-only. On NixOS the script builds the local system; on other
-Linux hosts it builds the selected standalone Home Manager host (Wanda is the
-only current one). On macOS it exits before formatting or invoking Nix tools;
-Macs use Mise and no longer have Nix installed.
+The flake is NixOS-only. On NixOS, the script formats all Nix files and builds
+the local system. On macOS and non-NixOS Linux hosts, the script exits before
+formatting or invoking Nix tools. Macs and Wanda use Mise and are no longer
+managed by this flake.
 
 ## Build failure reports
 

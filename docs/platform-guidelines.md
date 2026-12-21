@@ -2,7 +2,7 @@
 
 Rules for platform-specific and host-specific config.
 
-This flake targets Linux only. Macs are managed outside Nix through Mise.
+This flake targets NixOS only. Macs and non-NixOS hosts are managed outside Nix through Mise.
 Existing modules retain `isDarwin = false` and `isLinux = true` for compatibility.
 
 ## Platform vs Host
@@ -13,7 +13,7 @@ Existing modules retain `isDarwin = false` and `isLinux = true` for compatibilit
 
 Examples:
 
-- System-specific: NixOS services and kernel config versus standalone Home Manager
+- System-specific: NixOS services, kernel config, and system packages
 - Host-specific: work-only packages, personal-only apps, desktop-only UI modules
 
 ## Where Things Go

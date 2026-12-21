@@ -2,9 +2,9 @@
 
 Quick routing guide for common edits.
 
-Mac user tools and dotfiles are managed by Mise. Home Manager instructions below apply to Linux only.
+Mac and non-NixOS (Wanda) user tools and dotfiles are managed by Mise. Home Manager instructions below apply to NixOS only.
 
-## Add Shared Linux Program
+## Add Shared NixOS Program
 
 1. Create `modules/home-manager/programs/<program>.nix`
 2. Import it in `modules/home-manager/programs/default.nix`
