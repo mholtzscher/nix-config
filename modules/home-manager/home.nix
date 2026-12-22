@@ -37,11 +37,7 @@
 
     sessionVariables = {
       # GNU ld rejects TLS references in Blood's prebuilt standard library.
-      BLOOD_CC = pkgs.writeShellScript "blood-clang" ''
-        exec ${pkgs.clang}/bin/clang \
-          --start-no-unused-arguments --ld-path=${pkgs.lld}/bin/ld.lld --end-no-unused-arguments \
-          "$@"
-      '';
+      BLOOD_CC = "${pkgs.clang.override { bintools = pkgs.llvmPackages.bintools; }}/bin/clang";
       NH_OS_FLAKE = "/home/michael/nix-config";
     };
   };
